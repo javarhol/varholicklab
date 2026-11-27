@@ -105,7 +105,7 @@
             <figcaption><em>Acomys</em>, the spiny mouse — a mammal that regenerates skin, hair follicles, muscle, and nerve.</figcaption>
         </figure>
 
-        <!-- Latest news (top 3, maintained by scripts/update_news.py from news.json) -->
+        <!-- Latest news (latest full entry + next headline, maintained by scripts/update_news.py from news.json) -->
         <section class="tile t-news">
             <div class="tile-head">
                 <p class="kicker">Latest news</p>
@@ -113,9 +113,12 @@
             </div>
             <ul class="list">
                     <!-- NEWS_ITEMS_START -->
-                    <li><span class="when">November 2026</span><a class="what" href="news.html#our-first-spiny-mouse-pups-have-arrived">Our first Spiny Mouse Pups have arrived!</a></li>
+                    <li class="is-latest">
+                        <span class="when">November 2026</span>
+                        <a class="what" href="news.html#our-first-spiny-mouse-pups-have-arrived">Our first Spiny Mouse Pups have arrived!</a>
+                        <p class="news-body">This week we welcomed 8 new spiny mouse pups. These are the first litters from breeding pairs established since the colony was transferred from the University&hellip; <a href="news.html#our-first-spiny-mouse-pups-have-arrived" class="inline-link">Read more</a></p>
+                    </li>
                     <li><span class="when">October 2026</span><a class="what" href="news.html#first-lab-paper-published-in-the-anatomical-record">First Lab Paper Published in The Anatomical Record</a></li>
-                    <li><span class="when">August 2026</span><a class="what" href="news.html#sienna-bennett-presents-at-the-birla-carbon-scholar-symposium">Sienna Bennett Presents at the Birla Carbon Scholar Symposium</a></li>
                     <!-- NEWS_ITEMS_END -->
             </ul>
         </section>

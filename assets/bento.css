@@ -359,6 +359,7 @@ a.tile:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(11, 19,
 .tile-head .arrow { color: var(--muted-2); font-weight: 600; transition: transform .15s ease, color .15s ease; }
 a.tile:hover .tile-head .arrow { color: var(--ink); transform: translateX(3px); }
 .home .t-news .what { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.home .t-news .news-body { margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--muted); }
 
 /* Simple inner grids */
 .grid3 { display: grid; gap: 16px 24px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }

@@ -9,7 +9,7 @@ How it works:
     1. Reads news.json (array of news items, newest first)
     2. Generates HTML for each item
     3. Replaces everything between <!-- NEWS_ITEMS_START --> and <!-- NEWS_ITEMS_END -->
-         - index.html: compact <li> rows for the top 3 items (date + title, linking to news.html#slug)
+         - index.html: full entry for the latest item + headline for the second newest
          - news.html:  full <article class="news-item"> cards for every item
 
 news.json format — each item can have:
@@ -29,7 +29,8 @@ NEWS_HTML  = os.path.join(ROOT, "news.html")
 
 START_MARKER = "<!-- NEWS_ITEMS_START -->"
 END_MARKER   = "<!-- NEWS_ITEMS_END -->"
-HOME_COUNT   = 3
+HOME_COUNT   = 2
+HOME_EXCERPT_CHARS = 160
 INDENT       = " " * 20
 
 
@@ -56,6 +57,29 @@ def unique_slugs(items):
             seen[s] = 1
         out.append(s)
     return out
+
+
+def make_excerpt(html_text, max_chars=HOME_EXCERPT_CHARS):
+    """Plain-text excerpt truncated cleanly at a word boundary."""
+    text = re.sub(r"<[^>]+>", "", html_text).strip()
+    if len(text) <= max_chars:
+        return text, False
+    cut = text[:max_chars].rsplit(" ", 1)[0].rstrip(".,;:!?")
+    return cut, True
+
+
+def make_home_featured(item, slug):
+    """Home-page featured row: date, title, truncated excerpt, and Read more link."""
+    excerpt, truncated = make_excerpt(item["body"])
+    ellipsis = "&hellip; " if truncated else " "
+    read_more = f'<a href="news.html#{slug}" class="inline-link">Read more</a>'
+    return (
+        f'{INDENT}<li class="is-latest">\n'
+        f'{INDENT}    <span class="when">{item["date"]}</span>\n'
+        f'{INDENT}    <a class="what" href="news.html#{slug}">{item["title"]}</a>\n'
+        f'{INDENT}    <p class="news-body">{excerpt}{ellipsis}{read_more}</p>\n'
+        f'{INDENT}</li>'
+    )
 
 
 def make_compact(item, slug):
@@ -104,7 +128,11 @@ def main():
     slugs = unique_slugs(items)
     print(f"Loaded {len(items)} news items from news.json")
 
-    home = "\n".join(make_compact(it, s) for it, s in list(zip(items, slugs))[:HOME_COUNT])
+    home_items = list(zip(items, slugs))[:HOME_COUNT]
+    home = "\n".join(
+        make_home_featured(it, s) if i == 0 else make_compact(it, s)
+        for i, (it, s) in enumerate(home_items)
+    )
     full = "\n".join(make_card(it, s, is_latest=(i == 0)) for i, (it, s) in enumerate(zip(items, slugs)))
 
     if rebuild(INDEX_HTML, home):
