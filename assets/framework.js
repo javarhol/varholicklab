@@ -102,6 +102,34 @@
         body: 'The role of each circle may grow or shrink across healing. We study how these changes over time shape regeneration.',
         q: 'When are the critical periods where an intervention has the most impact?' };
 
+
+    // Stages on the "time to regenerate" slider. This is a hypothesis, not data:
+    // `size` scales each circle (1 = as drawn), `weight` thickens an arrow (1 = normal).
+    // Keep sizes between about 0.7 and 1.15 so circles never collide.
+    var STAGES = [
+        { name: 'Injury',
+          caption: 'Tissue is lost and sensorimotor behaviors are disrupted. Nerves are cut, and the brain begins to respond.',
+          size: { anatomy: 0.7, behavior: 0.72, neuro: 0.9, environment: 1 },
+          weight: { 'anatomy-environment': 1.3, 'behavior-neuro': 1.2 } },
+        { name: 'Early healing',
+          caption: 'The wound closes. The environment, including stress, may push the tissue toward regeneration or scar.',
+          size: { anatomy: 0.76, behavior: 0.78, neuro: 1.02, environment: 1.08 },
+          weight: { 'anatomy-environment': 2, 'behavior-environment': 1.4, 'neuro-environment': 1.3, 'behavior-neuro': 1.3 } },
+        { name: 'Regrowth',
+          caption: 'Tissue regrows and nerves search for their targets. The brain likely compensates while the tissue is missing.',
+          size: { anatomy: 0.9, behavior: 0.86, neuro: 1.15, environment: 1 },
+          weight: { 'anatomy-neuro': 2, 'behavior-neuro': 1.7, 'anatomy-behavior': 1.3 } },
+        { name: 'Remodeling',
+          caption: 'Regrown nerves reconnect and the brain adapts. How the animal uses the new tissue may shape how it rebuilds.',
+          size: { anatomy: 1.05, behavior: 0.95, neuro: 1.05, environment: 1 },
+          weight: { 'anatomy-behavior': 2, 'anatomy-neuro': 1.5, 'behavior-neuro': 1.4, 'behavior-environment': 1.3 } },
+        { name: 'Recovered',
+          caption: 'The structure is rebuilt. Is behavior fully restored, or compensated for? That is still an open question.',
+          size: { anatomy: 1.1, behavior: 1, neuro: 0.92, environment: 1 },
+          weight: { 'anatomy-behavior': 1.3, 'behavior-neuro': 1.3 } }
+    ];
+    var START_STAGE = 0;
+
     // ---- Drawing -----------------------------------------------------------
     function el(name, attrs, parent) {
         var e = document.createElementNS(NS, name);
@@ -115,34 +143,26 @@
     var gLoops = el('g', { 'class': 'fw-loops' }, svg);
     var gNodes = el('g', { 'class': 'fw-nodes' }, svg);
 
+    Object.keys(NODES).forEach(function (k) { NODES[k].r0 = NODES[k].r; });
+
     EDGES.forEach(function (e) {
-        var A = NODES[e.a], B = NODES[e.b];
-        var dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d;
-        var x1 = A.x + ux * (A.r + 10), y1 = A.y + uy * (A.r + 10);
-        var x2 = B.x - ux * (B.r + 10), y2 = B.y - uy * (B.r + 10);
         e.id = e.a + '-' + e.b;
         var g = el('g', { 'class': 'fw-edge', 'data-key': 'edge:' + e.id, tabindex: 0, role: 'button', 'aria-label': e.title }, gEdges);
-        el('line', { x1: x1, y1: y1, x2: x2, y2: y2, 'class': 'fw-hit' }, g);
-        el('line', { x1: x1, y1: y1, x2: x2, y2: y2, 'class': 'fw-line', 'marker-start': 'url(#fw-arrow)', 'marker-end': 'url(#fw-arrow)' }, g);
+        e.hit = el('line', { 'class': 'fw-hit' }, g);
+        e.line = el('line', { 'class': 'fw-line', 'marker-start': 'url(#fw-arrow)', 'marker-end': 'url(#fw-arrow)' }, g);
     });
 
     Object.keys(LOOPS).forEach(function (k) {
-        var n = NODES[k], L = LOOPS[k], t = rad(L.angle), s = 0.42;
-        var p1 = [n.x + n.r * Math.cos(t - s), n.y + n.r * Math.sin(t - s)];
-        var p2 = [n.x + (n.r + 6) * Math.cos(t + s), n.y + (n.r + 6) * Math.sin(t + s)];
-        var R = n.r + 58;
-        var c1 = [n.x + R * Math.cos(t - s * 1.6), n.y + R * Math.sin(t - s * 1.6)];
-        var c2 = [n.x + R * Math.cos(t + s * 1.6), n.y + R * Math.sin(t + s * 1.6)];
-        var d = 'M' + p1 + ' C' + c1 + ' ' + c2 + ' ' + p2;
+        var L = LOOPS[k];
         var g = el('g', { 'class': 'fw-loop', 'data-key': 'loop:' + k, tabindex: 0, role: 'button', 'aria-label': L.title }, gLoops);
-        el('path', { d: d, 'class': 'fw-hit' }, g);
-        el('path', { d: d, 'class': 'fw-line', 'marker-end': 'url(#fw-arrow)' }, g);
+        L.hit = el('path', { 'class': 'fw-hit' }, g);
+        L.line = el('path', { 'class': 'fw-line', 'marker-end': 'url(#fw-arrow)' }, g);
     });
 
     Object.keys(NODES).forEach(function (k) {
         var n = NODES[k];
         var g = el('g', { 'class': 'fw-node fw-' + k, 'data-key': 'node:' + k, tabindex: 0, role: 'button', 'aria-label': n.label.join('') }, gNodes);
-        el('circle', { cx: n.x, cy: n.y, r: n.r }, g);
+        n.circle = el('circle', { cx: n.x, cy: n.y, r: n.r }, g);
         var t = el('text', { x: n.x, y: n.y - (n.label.length - 1) * 11 + 6, 'text-anchor': 'middle' }, g);
         n.label.forEach(function (line, i) {
             var ts = el('tspan', { x: n.x, dy: i ? 22 : 0 }, t);
@@ -150,11 +170,43 @@
         });
     });
 
-    // Time arrow
+    // Redraw circles, arrows and loops for a point in time (0 = first stage).
+    function layout(pos) {
+        var i = Math.max(0, Math.min(STAGES.length - 1, Math.floor(pos))), f = pos - i;
+        var S0 = STAGES[i], S1 = STAGES[Math.min(STAGES.length - 1, i + 1)];
+        function mix(a, b) { return a + (b - a) * f; }
+        Object.keys(NODES).forEach(function (k) {
+            var n = NODES[k];
+            n.r = n.r0 * mix(S0.size[k] || 1, S1.size[k] || 1);
+            n.circle.setAttribute('r', n.r);
+        });
+        EDGES.forEach(function (e) {
+            var A = NODES[e.a], B = NODES[e.b];
+            var dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d;
+            var c = { x1: A.x + ux * (A.r + 10), y1: A.y + uy * (A.r + 10), x2: B.x - ux * (B.r + 10), y2: B.y - uy * (B.r + 10) };
+            for (var k in c) { e.hit.setAttribute(k, c[k]); e.line.setAttribute(k, c[k]); }
+            var w = mix(S0.weight[e.id] || 1, S1.weight[e.id] || 1);
+            e.line.style.strokeWidth = (3 * w).toFixed(2);
+        });
+        Object.keys(LOOPS).forEach(function (k) {
+            var n = NODES[k], L = LOOPS[k], t = rad(L.angle), s = 0.42;
+            var p1 = [n.x + n.r * Math.cos(t - s), n.y + n.r * Math.sin(t - s)];
+            var p2 = [n.x + (n.r + 6) * Math.cos(t + s), n.y + (n.r + 6) * Math.sin(t + s)];
+            var R = n.r + 58;
+            var c1 = [n.x + R * Math.cos(t - s * 1.6), n.y + R * Math.sin(t - s * 1.6)];
+            var c2 = [n.x + R * Math.cos(t + s * 1.6), n.y + R * Math.sin(t + s * 1.6)];
+            var d = 'M' + p1 + ' C' + c1 + ' ' + c2 + ' ' + p2;
+            L.hit.setAttribute('d', d); L.line.setAttribute('d', d);
+        });
+    }
+    layout(START_STAGE);
+
+    // Time arrow (its label is the hover target; the slider sits on the arrow line)
+    var T0 = 160, T1 = 480, TY = 562;
     var gt = el('g', { 'class': 'fw-time', 'data-key': 'time', tabindex: 0, role: 'button', 'aria-label': 'Time to regenerate' }, svg);
-    el('rect', { x: 120, y: 548, width: 400, height: 46, 'class': 'fw-hit-rect' }, gt);
-    el('line', { x1: 160, y1: 562, x2: 480, y2: 562, 'class': 'fw-line', 'marker-end': 'url(#fw-arrow)' }, gt);
-    var tt = el('text', { x: 320, y: 588, 'text-anchor': 'middle' }, gt);
+    el('rect', { x: 200, y: 576, width: 240, height: 24, 'class': 'fw-hit-rect' }, gt);
+    el('line', { x1: T0, y1: TY, x2: T1 + 14, y2: TY, 'class': 'fw-line', 'marker-end': 'url(#fw-arrow)' }, gt);
+    var tt = el('text', { x: 320, y: 594, 'text-anchor': 'middle' }, gt);
     tt.textContent = 'time to regenerate';
 
     // ---- Speech bubble -----------------------------------------------------
@@ -361,4 +413,75 @@
         b.addEventListener('blur', function () { if (!pinned) show(null); });
         b.addEventListener('click', function () { toggle(key); });
     });
+    // ---- Time slider ------------------------------------------------------
+    var stageEl = root.querySelector('.fw-stage');
+    var gs = el('g', { 'class': 'fw-slider' }, svg);
+    var track = el('rect', { x: T0 - 24, y: TY - 24, width: T1 - T0 + 48, height: 40, 'class': 'fw-hit-rect' }, gs);
+    var stepX = (T1 - T0) / (STAGES.length - 1);
+    STAGES.forEach(function (st, i) { el('circle', { cx: T0 + i * stepX, cy: TY, r: 4.5, 'class': 'fw-tick' }, gs); });
+    var knob = el('circle', { cx: T0, cy: TY, r: 12, 'class': 'fw-knob', tabindex: 0, role: 'slider',
+        'aria-label': 'Time after injury', 'aria-valuemin': 0, 'aria-valuemax': STAGES.length - 1 }, gs);
+    var pos = START_STAGE, anim = null;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function setPos(p) {
+        pos = Math.max(0, Math.min(STAGES.length - 1, p));
+        layout(pos);
+        knob.setAttribute('cx', T0 + pos * stepX);
+        var i = Math.round(pos), st = STAGES[i];
+        knob.setAttribute('aria-valuenow', i);
+        knob.setAttribute('aria-valuetext', st.name);
+        if (stageEl) {
+            stageEl.innerHTML = '<span class="fw-stage-step">' + (i + 1) + ' / ' + STAGES.length + '</span><b>' + esc(st.name) + '</b> ' + esc(st.caption);
+        }
+        gs.querySelectorAll('.fw-tick').forEach(function (t, j) { t.classList.toggle('is-past', j <= pos + 0.01); });
+    }
+    function goTo(target) {
+        if (anim) cancelAnimationFrame(anim);
+        if (reduce) { setPos(target); return; }
+        var from = pos, t0 = null, dur = 260 + 120 * Math.abs(target - from);
+        function step(ts) {
+            if (t0 === null) t0 = ts;
+            var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+            setPos(from + (target - from) * e);
+            if (k < 1) anim = requestAnimationFrame(step); else anim = null;
+        }
+        anim = requestAnimationFrame(step);
+    }
+    function svgX(ev) {
+        var m = svg.getScreenCTM().inverse();
+        return m.a * ev.clientX + m.c * ev.clientY + m.e;
+    }
+    function closeBubble() { if (pinned || bubble.classList.contains('is-open')) { pinned = null; show(null); } }
+
+    var dragging = false;
+    gs.addEventListener('pointerdown', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        closeBubble();
+        if (anim) cancelAnimationFrame(anim);
+        dragging = true;
+        gs.setPointerCapture(ev.pointerId);
+        gs.classList.add('is-dragging');
+        setPos((svgX(ev) - T0) / stepX);
+    });
+    gs.addEventListener('pointermove', function (ev) { if (dragging) setPos((svgX(ev) - T0) / stepX); });
+    function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        gs.classList.remove('is-dragging');
+        goTo(Math.round(pos));
+        knob.focus({ preventScroll: true });
+    }
+    gs.addEventListener('pointerup', endDrag);
+    gs.addEventListener('pointercancel', endDrag);
+    gs.addEventListener('click', function (ev) { ev.stopPropagation(); });
+    knob.addEventListener('keydown', function (ev) {
+        var i = Math.round(pos), n = STAGES.length - 1, to = null;
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') to = Math.min(n, i + 1);
+        if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') to = Math.max(0, i - 1);
+        if (ev.key === 'Home') to = 0;
+        if (ev.key === 'End') to = n;
+        if (to !== null) { ev.preventDefault(); closeBubble(); goTo(to); }
+    });
+    setPos(START_STAGE);
 })();

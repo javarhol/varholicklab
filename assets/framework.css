@@ -70,4 +70,22 @@
 .fw-projects { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; align-items: flex-start; }
 .fw-hint { margin-top: 14px; font-size: 12.5px !important; color: var(--muted-2) !important; }
 
-@media (prefers-reduced-motion: reduce) { .fw-node circle, .fw-line, .fw-bubble { transition: none; } }
+/* Time slider */
+.fw-figure { min-width: 0; }
+.fw-slider { cursor: pointer; touch-action: none; }
+.fw-tick { fill: #fff; stroke: var(--muted-2); stroke-width: 2; transition: fill .15s ease, stroke .15s ease; }
+.fw-tick.is-past { fill: var(--gold); stroke: var(--gold-deep); }
+.fw-knob { fill: var(--gold); stroke: var(--ink); stroke-width: 3; cursor: grab; outline: none; filter: drop-shadow(0 3px 6px rgba(11,19,21,.25)); }
+.fw-slider.is-dragging .fw-knob { cursor: grabbing; }
+.fw-knob:focus-visible { stroke: var(--gold-deep); stroke-width: 5; }
+.fw-slider:hover .fw-knob { r: 13.5; }
+@media (max-width: 640px) {
+    .fw-knob, .fw-slider:hover .fw-knob { r: 19px; }
+    .fw-tick { r: 7px; }
+}
+.fw-stage { margin-top: 6px; min-height: 3em; color: var(--ink) !important; font-size: 14px !important; text-align: center; max-width: 52ch; margin-left: auto; margin-right: auto; }
+.fw-stage b { font-family: var(--font-display); margin-right: 4px; }
+.fw-stage-step { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--muted); margin-right: 8px; }
+.fw-stage-note { margin-top: 6px !important; text-align: center; font-size: 12px !important; color: var(--muted-2) !important; }
+
+@media (prefers-reduced-motion: reduce) { .fw-node circle, .fw-line, .fw-bubble, .fw-tick { transition: none; } }
