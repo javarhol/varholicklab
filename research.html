@@ -4,22 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Research — Varholick Lab</title>
-    <meta name="description" content="Why do some animals regenerate while we scar? The Varholick Lab studies spiny mice and salamanders to improve the repair and transplantation of organs: higher-quality innervation, healing without fibrosis, and measurable functional recovery.">
+    <meta name="description" content="Why do some animals regenerate while we scar? The Varholick Lab studies spiny mice and salamanders: sensory nerve repair, cross-tissue mechanisms of regeneration, and functional recovery and neuroplasticity.">
     <meta property="og:title" content="Research — Varholick Lab">
-    <meta property="og:description" content="Why do some animals regenerate while we scar? The Varholick Lab studies spiny mice and salamanders to improve the repair and transplantation of organs: higher-quality innervation, healing without fibrosis, and measurable functional recovery.">
+    <meta property="og:description" content="Why do some animals regenerate while we scar? The Varholick Lab studies spiny mice and salamanders: sensory nerve repair, cross-tissue mechanisms of regeneration, and functional recovery and neuroplasticity.">
     <meta property="og:image" content="https://varholicklab.org/images/bennett-microscope.jpg">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://varholicklab.org/research.html">
     <meta property="og:site_name" content="Varholick Lab">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Research — Varholick Lab">
-    <meta name="twitter:description" content="Why do some animals regenerate while we scar? The Varholick Lab studies spiny mice and salamanders to improve the repair and transplantation of organs: higher-quality innervation, healing without fibrosis, and measurable functional recovery.">
+    <meta name="twitter:description" content="Why do some animals regenerate while we scar? The Varholick Lab studies spiny mice and salamanders: sensory nerve repair, cross-tissue mechanisms of regeneration, and functional recovery and neuroplasticity.">
     <link rel="canonical" href="https://varholicklab.org/research.html">
     <link rel="icon" href="favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/bento.css?v=b2">
+    <link rel="stylesheet" href="assets/framework.css?v=3">
 </head>
 <body class="page">
     <a href="#main" class="skip-link">Skip to main content</a>
@@ -60,36 +61,66 @@
             <figcaption>Kennesaw State University</figcaption>
         </figure>
 
-        <!-- 01 Goals -->
+        <!-- 01 Framework -->
         <div class="sec">
             <span class="num">01</span>
+            <h2>The big picture</h2>
+            <p>Recovering from injury is more than regenerating the anatomy. The anatomy, behavior, nervous system, environment, and timing all interact and shape the recovery process. But their specific interactions are unclear. We are studying their interactions to optimize recovery, both during regeneration and after it is complete.</p>
+        </div>
+
+        <section id="framework" class="tile c12 fw">
+            <svg viewBox="0 0 640 600" role="group" aria-label="Interactive diagram: anatomy, behavior, neuroplasticity and environment, each linked by two-way arrows">
+                <defs>
+                    <marker id="fw-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+                </defs>
+            </svg>
+            <div class="fw-panel">
+                <p class="kicker">Regenerative history</p>
+                <h3>Five parts of recovery</h3>
+                <p>Most regeneration research asks one question: did the tissue grow back? We ask how the regrown tissue, the animal&rsquo;s behavior, its nervous system, its surroundings and the timing of healing shape one another from the moment of injury to full recovery. Answering that is the lab&rsquo;s long-term goal.</p>
+                <div class="fw-projects" aria-label="Current projects">
+                    <button type="button" data-proj="p-sensory">Sensory nerve repair</button>
+                    <button type="button" data-proj="p-cross">Cross-tissue mechanisms of regeneration</button>
+                    <button type="button" data-proj="p-function">Functional recovery and neuroplasticity</button>
+                </div>
+                <p class="fw-proj-desc" aria-live="polite"></p>
+                <p class="fw-hint">Hover or tap a circle, an arrow or a project. Adapted from Varholick (2025), <em>Developmental Dynamics</em>.</p>
+            </div>
+        </section>
+
+        <!-- 02 Projects -->
+        <div class="sec">
+            <span class="num">02</span>
             <h2>Projects</h2>
         </div>
 
         <section id="innervation" class="tile c4">
-            <p class="kicker"><span class="num">Goal 01</span>Organ innervation</p>
-            <h3>Higher-quality innervation of repaired and transplanted organs.</h3>
-            <p>When organs are transplanted or severely damaged, they have poor reinnervation. Highly regenerative animals in contrast can rebuild their peripheral nerves and have increased reinnervation. We are studying the mechanisms that guide peripheral nerves to rebuild themselves, innervate the organ, and what is preventing them from rebuilding in the first place.</p>
-            <div class="kv"><p class="k">What we measure</p><p class="v">Nerve regrowth into defined targets · Schwann cells and myelination · Nerve response to injury</p></div>
+            <p class="kicker"><span class="num">Project 01</span>Sensory nerve repair</p>
+            <h3>Do sensory nerves find their way back?</h3>
+            <p>After injury to the whisker pad or limb, do sensory nerves regrow to the correct targets, does the brain reconnect and adapt, and does touch sensation return?</p>
+            <p>Highly regenerative animals rebuild their peripheral nerves, while damaged or transplanted organs in most mammals are poorly reinnervated. We study what guides regrowing nerves to their targets and what stops them.</p>
+            <div class="kv"><p class="k">What we measure</p><p class="v">Nerve regrowth into defined targets · Schwann cells and myelination · Brain responses to injury and recovery · Touch sensation</p></div>
         </section>
 
         <section id="fibrosis" class="tile c4">
-            <p class="kicker"><span class="num">Goal 02</span>Fibrosis and regeneration</p>
-            <h3>Healing that avoids scarring</h3>
-            <p>With transcriptomics and AI-assisted analysis, we are looking for the decision point after injury where a tissue commits to rebuilding or to scarring, and the signals that push it one way or the other.</p>
-            <div class="kv"><p class="k">What we measure</p><p class="v">Regeneration vs. scarring gene programs (<em>Acomys</em> vs. <em>Mus</em>) · Fibroblast and immune cell behavior · Transcriptomics</p></div>
+            <p class="kicker"><span class="num">Project 02</span>Cross-tissue mechanisms of regeneration</p>
+            <h3>One signal for many tissues?</h3>
+            <p>Is there a shared mechanism across tissues that triggers skin, nerve, muscle, and follicles to regenerate without fibrosis?</p>
+            <p>With transcriptomics and AI-assisted analysis, we look for the point after injury where tissue commits to rebuilding or to scarring, and the signals that push it one way or the other.</p>
+            <div class="kv"><p class="k">What we measure</p><p class="v">Regeneration vs. scarring gene programs (<em>Acomys</em> vs. <em>Mus</em>) · Fibroblast and immune cell behavior · Skin, nerve, muscle and follicle regeneration</p></div>
         </section>
 
         <section id="function" class="tile c4">
-            <p class="kicker"><span class="num">Goal 03</span>Functional recovery</p>
-            <h3>Evidence that the organ actually works.</h3>
-            <p>We test whether structure predicts function — whether nerves regrew into the right places, whether those places reconnected with the brain, and whether the behavior that depends on that circuit return.</p>
-            <div class="kv"><p class="k">What we measure</p><p class="v">Sensation, movement, learning and memory · Structure–function alignment or dissociation · Baselines in uninjured animals</p></div>
+            <p class="kicker"><span class="num">Project 03</span>Functional recovery and neuroplasticity</p>
+            <h3>Restoration or compensation?</h3>
+            <p>When behavior returns after injury, is it restoration or compensation, and how does experience during healing shape the outcome?</p>
+            <p>We test whether structure predicts function: whether nerves regrew into the right places, whether those places reconnected with the brain, and whether the behaviors that depend on that circuit return.</p>
+            <div class="kv"><p class="k">What we measure</p><p class="v">Sensation, movement, learning and memory · Brain activity across healing · Structure–function alignment or dissociation · Baselines in uninjured animals</p></div>
         </section>
 
-        <!-- 02 Papers & resources -->
+        <!-- 03 Papers & resources -->
         <div class="sec">
-            <span class="num">02</span>
+            <span class="num">03</span>
             <h2>Papers and open resources</h2>
         </div>
 
@@ -116,5 +147,6 @@
         </nav>
     </footer>
     <script src="assets/bento.js?v=b2"></script>
+    <script src="assets/framework.js?v=16"></script>
 </body>
 </html>

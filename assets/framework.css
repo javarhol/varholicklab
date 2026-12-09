@@ -1,0 +1,73 @@
+/* Interactive regenerative-history framework (research page) */
+.fw { display: grid; gap: 18px; align-items: center; }
+@media (min-width: 900px) { .fw { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; } }
+
+.fw svg { width: 100%; height: auto; max-height: 620px; display: block; overflow: visible; }
+.fw svg text { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.01em; pointer-events: none; }
+
+.fw-node { cursor: pointer; outline: none; }
+.fw-node circle { stroke: #fff; stroke-width: 3; transition: transform .2s ease, opacity .2s ease, filter .2s ease; transform-box: fill-box; transform-origin: center; }
+.fw-anatomy circle     { fill: var(--ink); }      .fw-anatomy text     { fill: #fff; }
+.fw-behavior circle    { fill: var(--gold); }     .fw-behavior text    { fill: var(--ink); }
+.fw-neuro circle       { fill: #2C7A7B; }         .fw-neuro text       { fill: #fff; }
+.fw-environment circle { fill: #A9BD98; }         .fw-environment text { fill: var(--ink); }
+.fw-node:hover circle, .fw-node:focus-visible circle, .fw-node.on circle { transform: scale(1.05); filter: drop-shadow(0 8px 16px rgba(11,19,21,.18)); }
+.fw-node:focus-visible circle { stroke: var(--gold-deep); stroke-width: 4; }
+
+.fw-line { fill: none; stroke: var(--muted-2); stroke-width: 3; stroke-linecap: round; transition: stroke .2s ease, opacity .2s ease, stroke-width .2s ease; }
+.fw-hit { fill: none; stroke: transparent; stroke-width: 22; }
+.fw-hit-rect { fill: transparent; }
+.fw-edge, .fw-loop, .fw-time { cursor: pointer; outline: none; }
+.fw-edge:hover .fw-line, .fw-loop:hover .fw-line, .fw-time:hover .fw-line,
+.fw-edge:focus-visible .fw-line, .fw-loop:focus-visible .fw-line, .fw-time:focus-visible .fw-line,
+.fw-edge.on .fw-line, .fw-loop.on .fw-line, .fw-time.on .fw-line { stroke: var(--gold-deep); stroke-width: 4; }
+#fw-arrow path { fill: var(--muted-2); }
+.fw-time text { fill: var(--ink); font-family: var(--font-body) !important; font-weight: 600 !important; font-size: 15px !important; }
+
+/* Dim everything not involved in the current focus */
+.fw svg.is-focus [data-key]:not(.on) { opacity: .28; }
+.fw svg.is-focus [data-key]:not(.on):hover,
+.fw svg.is-focus [data-key]:not(.on):focus-visible { opacity: 1; }
+
+.tile.fw { overflow: visible; }
+.fw-panel h3 { font-size: clamp(20px, 1.7vw, 26px) !important; margin-bottom: 10px !important; }
+.fw-proj-desc { min-height: 3em; margin-top: 10px; color: var(--ink) !important; }
+.fw-projects button.on { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+/* Speech bubble beside the hovered element */
+.fw-bubble {
+    position: absolute; z-index: 20; left: 0; top: 0;
+    padding: 14px 16px 15px; border-radius: 16px;
+    background: #fff; border: 1px solid var(--line);
+    box-shadow: 0 18px 40px rgba(11, 19, 21, .16), 0 2px 6px rgba(11, 19, 21, .06);
+    opacity: 0; visibility: hidden; transform: translateY(4px);
+    transition: opacity .15s ease, transform .15s ease, visibility 0s linear .15s;
+    pointer-events: none;
+}
+.fw-bubble.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .15s ease, transform .15s ease; pointer-events: auto; }
+.fw-bubble::before {
+    content: ""; position: absolute; width: 14px; height: 14px; background: #fff;
+    border: 1px solid var(--line); transform: rotate(45deg);
+}
+.fw-bubble.to-right::before { left: -8px; top: var(--tail-y, 27px); border-top: 0; border-right: 0; }
+.fw-bubble.to-left::before  { right: -8px; top: var(--tail-y, 27px); border-bottom: 0; border-left: 0; }
+.fw-bubble.below::before    { top: -8px; left: calc(var(--tail-x, 50%) - 7px); border-bottom: 0; border-right: 0; }
+.fw-bubble.above::before    { bottom: -8px; left: calc(var(--tail-x, 50%) - 7px); border-top: 0; border-left: 0; }
+.fw-bubble .kicker { margin-bottom: 4px; }
+.fw-bubble h3 { font-size: 17px; margin-bottom: 6px; }
+.fw-bubble p { color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+.fw-bubble .fw-q {
+    margin-top: 10px; padding: 9px 11px; border-radius: 10px;
+    background: #FFF6DF; border-left: 4px solid var(--gold); color: var(--ink); font-weight: 600;
+}
+.fw-bubble .fw-q span { display: block; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.fw-bubble .fw-tag { margin-top: 8px; font-size: 12.5px; }
+.fw-projects button {
+    font: inherit; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; transition: border-color .15s ease, background .15s ease;
+}
+.fw-projects button:hover, .fw-projects button:focus-visible { border-color: var(--ink); }
+.fw-projects { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; align-items: flex-start; }
+.fw-hint { margin-top: 14px; font-size: 12.5px !important; color: var(--muted-2) !important; }
+
+@media (prefers-reduced-motion: reduce) { .fw-node circle, .fw-line, .fw-bubble { transition: none; } }
